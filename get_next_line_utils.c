@@ -6,7 +6,7 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 18:17:13 by castro            #+#    #+#             */
-/*   Updated: 2026/11/21 18:38:15 by castro           ###   ########.fr       */
+/*   Updated: 2026/11/22 09:12:53 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ size_t	ft_strlen(const char *s)
 	size_t	i;
 
 	i = 0;
+	if (s == NULL)
+		return (0);
 	while (s[i])
 		i++;
 	return (i);
@@ -39,30 +41,32 @@ char	*ft_strchr(const char *s, int c)
 		return (NULL);
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char *s1, char *s2)
 {
 	char	*arr;
-	size_t	len1;
-	size_t	len2;
-	size_t	i;
+	int		i;
+	int		j;
 
-	len1 = ft_strlen(s1);
-	len2 = ft_strlen(s2);
-	arr = malloc(sizeof(char) * (len1 + len2 + 1));
+	arr = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (arr == NULL)
+	{
+		free(s1);
 		return (NULL);
+	}
 	i = 0;
-	while (i < len1)
+	while (s1 && s1[i])
 	{
 		arr[i] = s1[i];
 		i++;
 	}
-	while (i < (len1 + len2))
+	j = 0;
+	while (s2[j])
 	{
-		arr[i] = s2[i - len1];
-		i++;
+		arr[i + j] = s2[j];
+		j++;
 	}
-	arr[i] = '\0';
+	arr[i + j] = '\0';
+	free(s1);
 	return (arr);
 }
 
