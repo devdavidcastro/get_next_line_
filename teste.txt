@@ -1,0 +1,12 @@
+A
+AB
+ABC
+ABCD
+ABCDE
+ABCDEF
+Uma linha bastante maior para testar a acumulação de caracteres no stash.
+
+Olá, mundo!
+Testando: @#$%&*()
+1234567890
+áéíóú ç ã õ
