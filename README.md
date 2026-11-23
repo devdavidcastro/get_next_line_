@@ -83,7 +83,7 @@ To read from standard input, pass `0` as the file descriptor (`get_next_line(0)`
 |-------------------------------|----------------------------------------------------------------------------------------|
 | `get_next_line.h`             | Function prototype, standard headers (`<unistd.h>`, `<stdlib.h>`), `BUFFER_SIZE`, `SEP` |
 | `get_next_line.c`             | Public `get_next_line()` entry point and static helpers (`ft_read_stash`, `ft_get_line`, `ft_new_stash`) |
-| `get_next_line_utils.c`       | String and memory helpers (`ft_strlen`, `ft_strchr`, `ft_strjoin`, `ft_substr`)         |
+| `get_next_line_utils.c`       | String and memory helpers (`ft_strlen`, `ft_strchr`, `ft_strjoin`, `ft_substr`, `ft_strlcpy`)         |
 | `get_next_line_bonus.h`       | Bonus header definitions                                                               |
 | `get_next_line_bonus.c`       | Multi-descriptor `get_next_line()` implementation using a single static variable       |
 | `get_next_line_utils_bonus.c` | Auxiliary string utilities for the bonus build                                         |
@@ -100,6 +100,7 @@ To read from standard input, pass `0` as the file descriptor (`get_next_line(0)`
 | `ft_strchr`     | Public     | Searches `stash` for the delimiter character `SEP`                                        |
 | `ft_strjoin`    | Public     | Concatenates the accumulated `stash` with the newly read `buffer` and frees the old `stash` |
 | `ft_substr`     | Public     | Allocates a bounded substring used to extract lines and preserve leftover stash bytes     |
+| `ft_strlcpy`    | Public     | Copies a string into a buffer with a size limit.                                          |
 
 ### 3. Algorithm & Justification
 
