@@ -1,12 +1,6 @@
-A
-AB
-ABC
-ABCD
-ABCDE
-ABCDEF
+A1 - arquivo 1, linha 1
+A2 - arquivo 1, linha 2
+A3 - arquivo 1, linha 3
+A4 - arquivo 1, linha 4
+A5 - arquivo 1, linha 5
 Uma linha bastante maior para testar a acumulação de caracteres no stash.
-
-Olá, mundo!
-Testando: @#$%&*()
-1234567890
-áéíóú ç ã õ

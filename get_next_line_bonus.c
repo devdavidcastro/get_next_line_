@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 12:00:49 by damuniz           #+#    #+#             */
-/*   Updated: 2026/11/22 12:21:18 by damuniz          ###   ########.fr       */
+/*   Updated: 2026/11/23 08:57:45 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,65 +95,38 @@ char	*get_next_line(int fd)
 	return (line);
 }
 /*
-int	main(int argc, char **argv)
+#include "get_next_line_bonus.h"
+#include <fcntl.h>
+#include <stdio.h>
+int	main(void)
 {
-	int		fd[1024];
-	char	*line;
-	int		i;
-	int		open_fds;
+	int		fd1;
+	int		fd2;
+	char	*l1;
+	char	*l2;
 
-	if (argc < 2 || argc > 1025)
-		return (0);
-	i = 0;
-	while (i < argc - 1int	main(int argc, char **argv)
-{
-	int		fd;
-	char	*line;
-
-	if (argc < 2)
-		return (0);
-	fd = open(argv[1], O_RDONLY);
-	if (fd == -1)
-		return (0);
-	line = get_next_line(fd);
-	while (line != NULL)
+	fd1 = open("teste.txt", O_RDONLY);
+	fd2 = open("teste2.txt", O_RDONLY);
+	if (fd1 < 0 || fd2 < 0)
+		return (1);
+	while (1)
 	{
-		printf("%s", line);
-		free(line);
-		line = get_next_line(fd);
-	}
-	close(fd);
-	return (0);
-})
-	{
-		fd[i] = open(argv[i + 1], O_RDONLY);
-		if (fd[i] == -1)
-			return (1);
-		i++;
-	}
-	open_fds = argc - 1;
-	while (open_fds > 0)
-	{
-		i = 0;
-		while (i < argc - 1)
+		l1 = get_next_line(fd1);
+		l2 = get_next_line(fd2);
+		if (!l1 && !l2)
+			break ;
+		if (l1)
 		{
-			if (fd[i] != -1)
-			{
-				line = get_next_line(fd[i]);
-				if (!line)
-				{
-					close(fd[i]);
-					fd[i] = -1;
-					open_fds--;
-				}
-				else
-				{
-					printf("%s", line);
-					free(line);
-				}
-			}
-			i++;
+			printf("fd1: %s", l1);
+			free(l1);
+		}
+		if (l2)
+		{
+			printf("fd2: %s", l2);
+			free(l2);
 		}
 	}
+	close(fd1);
+	close(fd2);
 	return (0);
 }*/
