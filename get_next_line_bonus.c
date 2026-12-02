@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 12:00:49 by damuniz           #+#    #+#             */
-/*   Updated: 2026/11/29 15:53:12 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/02 10:43:38 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 static char	*ft_read_stash(int fd, char *stash)
 {
@@ -77,7 +77,7 @@ static char	*ft_new_stash(char *stash)
 	return (arr);
 }
 
-char	*get_next_line(int fd)
+char	*get_next_line_bonus(int fd)
 {
 	static char	*stash[1024];
 	char		*line;
@@ -121,8 +121,8 @@ int	main(void)
 		return (1);
 	while (1)
 	{
-		l1 = get_next_line(fd1);
-		l2 = get_next_line(fd2);
+		l1 = get_next_line_bonus(fd1);
+		l2 = get_next_line_bonus(fd2);
 		if (!l1 && !l2)
 			break ;
 		if (l1)
